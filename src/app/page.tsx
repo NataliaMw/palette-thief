@@ -1,5 +1,6 @@
 "use client";
 
+import NextImage from "next/image";
 import { useState, useRef, useCallback, DragEvent, ChangeEvent } from "react";
 import {
   ColorInfo,
@@ -141,10 +142,13 @@ export default function Home() {
 
           {imagePreview ? (
             <div className="flex flex-col items-center gap-6">
-              <img
+              <NextImage
                 src={imagePreview}
                 alt="Uploaded"
-                className="max-h-64 rounded-xl shadow-2xl object-contain"
+                width={400}
+                height={256}
+                unoptimized
+                className="h-auto max-h-64 w-auto rounded-xl shadow-2xl object-contain"
               />
               <button
                 onClick={(e) => {
